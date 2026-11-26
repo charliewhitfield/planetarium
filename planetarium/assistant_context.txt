@@ -36,7 +36,12 @@ To reach a framing no view gives, call ViewManager.set_view_framing with one in
 get_view_framing's terms, with only the keys you need: {"camera": {"target":
 "MOON_MOON"}, "horizon": {}, "bodies": [{"name": "PLANET_EARTH", "zone":
 "upper_right"}]} puts the Moon's horizon across the bottom with Earth above it on
-the right. It returns the framing measured where the camera comes to rest, and
+the right. Without a distance, a body smaller than the target placed first stands
+the camera back until the two are side by side; a larger one shows behind the
+target. The camera's tracking, up lock and lens are kept unless asked; a body given
+a place rolls the camera to put it there, which unlocks up, and one named without a
+place falls where the view puts it. It returns the framing measured where the
+camera comes to rest, and
 "unmet", what it couldn't meet and why. A framing get_view_framing returned
 composes the same view again.
 
