@@ -32,6 +32,14 @@ To move from a pose, call CameraHandler.nudge_camera {"move": "ORBIT_LEFT",
 "percent" of the distance (MOVE_IN, MOVE_OUT). It eases over the camera transfer
 time and returns how far it moves, less than asked at a limit.
 
+To reach a framing no view gives, call ViewManager.set_view_framing with one in
+get_view_framing's terms, with only the keys you need: {"camera": {"target":
+"MOON_MOON"}, "horizon": {}, "bodies": [{"name": "PLANET_EARTH", "zone":
+"upper_right"}]} puts the Moon's horizon across the bottom with Earth above it on
+the right. It returns the framing measured where the camera comes to rest, and
+"unmet", what it couldn't meet and why. A framing get_view_framing returned
+composes the same view again.
+
 READING A VIEW BACK
 call ViewManager.get_view_framing returns what the camera shows as data: each body's
 screen position (x right, y up, -1 to 1 across the view), zone, share of the view and
