@@ -49,6 +49,16 @@ Check a framing against it rather than trusting the pose you sent or judging a
 screenshot by eye. get_view_description says the same in words. Both measure where
 the camera comes to rest, so they can follow a move or nudge in the same batch.
 
+EXPOSURE
+Auto exposure lets a thin crescent, a body at the frame's edge or the ground in a
+horizon view blow out on purpose. While the camera is still, get_view_framing gives
+the camera's exposure_ev and each lit body's overexposure_ev, stops over its own.
+call ExposureManager.set_exposure {"expose_for": "MOON_MOON"} shows one properly,
+"adjustment_ev" makes the view brighter (+) or darker (-) by stops, and {} meters
+again. An override lasts until the camera's next move to a new view (a selection,
+view or composition); ExposureProbe.set_exposure freezes exposure through moves for
+a render A/B.
+
 INSPECTING GRAPHICS (typical flow)
   1. get_project_info     # confirm "ready": true
   2. select the body and apply VIEW_ZOOM instantly (above), so the camera does not

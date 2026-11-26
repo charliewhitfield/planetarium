@@ -211,6 +211,9 @@ func _on_core_init_program_objects_instantiated() -> void:
 	var shader_warmup: IVShaderWarmup = IVGlobal.program.get(&"ShaderWarmup") # none if headless
 	if shader_warmup:
 		shader_warmup.extra_shader_names.append(&"stars_shader") # IVStarsVisual is ours to declare
+	var exposure_manager: IVExposureManager = IVGlobal.program.get(&"ExposureManager")
+	if exposure_manager: # a viewer's exposure lasts for the view it was set in
+		exposure_manager.reset_overrides_on_camera_move = true
 	
 	if OS.has_feature("web"):
 		var view_cacher: ViewCacher = IVGlobal.program.ViewCacher
