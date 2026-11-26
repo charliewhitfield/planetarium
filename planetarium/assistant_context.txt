@@ -30,11 +30,11 @@ body's own equator; the default orbit tracking measures latitude in a tilted fra
 INSPECTING GRAPHICS (typical flow)
   1. get_project_info     # confirm "ready": true
   2. select the body and apply VIEW_ZOOM instantly (above), so the camera does not
-     animate into place across frames
+	 animate into place across frames
   3. one batch: call BodyHUDsState.set_huds_hidden {"is_hidden": true} (orbit lines,
-     names, symbols, asteroid points); call IVShowHideUI.show_hide_gui
-     {"is_toggle": false, "is_show": false}; screenshot {"path": "<file>.png",
-     "redraw": true}; then show the GUI again
+	 names, symbols, asteroid points); call IVShowHideUI.show_hide_gui
+	 {"is_toggle": false, "is_show": false}; screenshot {"path": "<file>.png",
+	 "redraw": true}; then show the GUI again
 Read BodyHUDsState.huds_hidden back rather than assume a clean frame; any later
 HUD visibility change shows them again.
 
