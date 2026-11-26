@@ -27,6 +27,14 @@ latitude, perspective_distance], and that third value is a perspective distance
 hand-build. Pass camera_flags ["CAMERAFLAGS_TRACK_GROUND"] to pose relative to the
 body's own equator; the default orbit tracking measures latitude in a tilted frame.
 
+READING A VIEW BACK
+call ViewManager.get_view_framing returns what the camera shows as data: each body's
+screen position (x right, y up, -1 to 1 across the view), zone, share of the view and
+lighting; the camera target's horizon (height, tilt); the camera's distance,
+altitude, ground position, pitch and heading; and where the Sun is and what hides it.
+Check a framing against it rather than trusting the pose you sent or judging a
+screenshot by eye. get_view_description says the same in words.
+
 INSPECTING GRAPHICS (typical flow)
   1. get_project_info     # confirm "ready": true
   2. select the body and apply VIEW_ZOOM instantly (above), so the camera does not
