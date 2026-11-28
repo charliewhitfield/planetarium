@@ -75,7 +75,7 @@ INSPECTING GRAPHICS (typical flow)
 Read BodyHUDsState.huds_hidden back rather than assume a clean frame; any later
 HUD visibility change shows them again.
 
-The maintainer's hand-saved views are in ViewManager.cached_views (keyed
+The user's hand-saved views are in ViewManager.cached_views (keyed
 "<name>.<collection>") and applied by ViewManager.set_view {"view_name": ...,
 "collection_name": ..., "is_cached": true}; reuse one rather than hunting for a
 pose.
