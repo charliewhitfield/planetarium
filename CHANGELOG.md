@@ -23,7 +23,7 @@ Under development using Godot 4.7.2.
 * [API breaking] The Assistant probe suites are program objects that declare their members, `ExposureProbe` and `DialogRigProbe` (`planetarium/ai/`, added in `ivoyager_override2.cfg`), now that the Assistant has no suites; `ExposureProbe` drops `list_saved_views` and `apply_saved_view`, which `ViewManager.cached_views` and `set_view` replace. A driver keeps each method's name and arguments and sends them through the Assistant's `call`, addressing the probe by its role.
 * [Dev ongoing] Updating plugin ivoyager_core with v0.2.3.dev.
 * [Dev ongoing] Updating plugin ivoyager_units with v0.2.3.dev.
-* [Dev ongoing] Updating plugin ivoyager_assistant with v0.0.5.dev.
+* [Dev ongoing] Updating plugin ivoyager_assistant with v0.2.3.dev.
 * [Dev ongoing] Updating submodule tools with v0.0.3.dev.
 
 ### Fixed
