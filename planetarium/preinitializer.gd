@@ -44,6 +44,8 @@ const PANEL_ACTIONS: Dictionary[StringName, Array] = {
 	&"toggle_galileo_panel" : [KEY_6, &"LABEL_SHOW_HIDE_GALILEO"],
 }
 const FOCUS_THEME := "res://planetarium/gui/focus_theme.tres"
+## User setting for [member IVAssistant.show_api_commands], offered while Galileo is enabled.
+const SHOW_API_COMMANDS := &"show_api_commands"
 #const VERBOSE_GLOBAL_SIGNALS := false
 #const VERBOSE_STATEMANAGER_SIGNALS := false
 
@@ -137,10 +139,12 @@ func _init() -> void:
 	if IVAssistant.has_setup_wizard():
 		options_popup.add_button(&"LABEL_AI_GUIDE", &"BUTTON_SET_UP_GALILEO",
 				IVAssistant.open_setup_wizard, &"HINT_SET_UP_GALILEO", &"AccentButton", true)
-	if IVSettingsManager.has_setting(IVAssistant.API_COMMANDS_SETTING):
-		options_popup.add_option(&"LABEL_AI_GUIDE", &"LABEL_SHOW_API_COMMANDS",
-				IVAssistant.API_COMMANDS_SETTING)
-		options_popup.option_tooltips[IVAssistant.API_COMMANDS_SETTING] = &"HINT_SHOW_API_COMMANDS"
+	if IVAssistant.is_enabled():
+		IVSettingsManager.set_default(SHOW_API_COMMANDS, IVAssistant.show_api_commands)
+		IVSettingsManager.initialized.connect(_set_show_api_commands)
+		IVSettingsManager.changed.connect(_on_setting_changed)
+		options_popup.add_option(&"LABEL_AI_GUIDE", &"LABEL_SHOW_API_COMMANDS", SHOW_API_COMMANDS)
+		options_popup.option_tooltips[SHOW_API_COMMANDS] = &"HINT_SHOW_API_COMMANDS"
 
 	# User hotkeys
 	var hotkeys_popup: IVHotkeysPopup = IVGlobal.get_node("/root/Universe/TopUI/HotkeysPopup")
@@ -229,6 +233,15 @@ func _on_simulator_started() -> void:
 			_on_pwa_update_available()
 			return
 		JavaScriptBridge.pwa_update_available.connect(_on_pwa_update_available)
+
+
+func _on_setting_changed(setting: StringName, _value: Variant) -> void:
+	if setting == SHOW_API_COMMANDS:
+		_set_show_api_commands()
+
+
+func _set_show_api_commands() -> void:
+	IVAssistant.show_api_commands = IVSettingsManager.get_setting(SHOW_API_COMMANDS)
 
 
 func _on_pwa_update_available() -> void:
