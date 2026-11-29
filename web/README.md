@@ -61,7 +61,7 @@ Shadows are disabled for Compatibility renderer (this affects web export). See c
 * **Test the export in real Chrome and Firefox, never in the Claude desktop app's built-in browser.** That browser shares a renderer and a GPU process with the app's own UI, and a long shader compile freezes the whole app.
 
 #### Export Settings
-* Resources/Filters to export... `*.ivbinary, *.cfg` (for any export!)
+* Resources/Filters to export... `*.ivbinary, *.cfg, planetarium/ai/*.txt` (for any export!)
 * Options/HTML/Export Icon `On`
 * Options/HTML/Custom HTML Shell `res://web/godot.html`
 * Options/HTML/Canvas Resize Policy `Adaptive`
