@@ -83,6 +83,9 @@ const ERR_INVALID_PARAMS := 2
 const ERR_NOT_FOUND := 3
 const ERR_NOT_ALLOWED := 5
 
+var _held_reset_overrides := false # the manager's reset_overrides_on_camera_move, while frozen
+var _is_holding_reset := false
+
 
 ## Whether an automation client may use [param _member] now: every member waits for the
 ## simulator to start.
@@ -765,7 +768,9 @@ func get_shadow_skips() -> Dictionary:
 
 ## Freezes or releases auto exposure: [param auto] (bool) and [param manual_ev] (float);
 ## null keeps each. A frozen exposure is what separates a render change from a metering
-## change. Reports the exposure state; call with neither to read it.
+## change, so it holds through camera moves until released: the manager's
+## [member IVExposureManager.reset_overrides_on_camera_move] waits meanwhile. Reports the
+## exposure state; call with neither to read it.
 func set_exposure(auto: Variant = null, manual_ev: Variant = null) -> Dictionary:
 	if auto != null and typeof(auto) != TYPE_BOOL:
 		return _error(ERR_INVALID_PARAMS, "'auto' must be a bool")
@@ -781,12 +786,20 @@ func set_exposure(auto: Variant = null, manual_ev: Variant = null) -> Dictionary
 	if auto != null:
 		var is_auto: bool = auto
 		manager.auto = is_auto
+	if !manager.auto and !_is_holding_reset:
+		_held_reset_overrides = manager.reset_overrides_on_camera_move
+		manager.reset_overrides_on_camera_move = false
+		_is_holding_reset = true
+	elif manager.auto and _is_holding_reset:
+		manager.reset_overrides_on_camera_move = _held_reset_overrides
+		_is_holding_reset = false
 	return {
 		"auto": manager.auto,
 		"manual_exposure_ev": manager.manual_exposure_ev,
 		"auto_exposure_ev": IVExposureManager.auto_exposure_ev,
 		"exposure_adjustment_ev": manager.exposure_adjustment_ev,
 		"exposure": IVExposureManager.exposure,
+		"reset_overrides_on_camera_move": manager.reset_overrides_on_camera_move,
 	}
 
 

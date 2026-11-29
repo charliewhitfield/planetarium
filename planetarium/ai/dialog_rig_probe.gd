@@ -36,7 +36,7 @@ extends RefCounted
 ## [method capture_dialog_icon] starts one and returns immediately, and
 ## [method poll_dialog_icon] returns the result once it lands.[br][br]
 ##
-## Companion to [code]planetarium/exposure_probe.gd[/code]; the note there on where
+## Companion to [code]planetarium/ai/exposure_probe.gd[/code]; the note there on where
 ## these two live, and on coding them for general use, applies here too.
 
 const AUTOMATION_METHODS: Array[StringName] = [
